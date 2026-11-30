@@ -78,6 +78,11 @@ public class AccountsFeignClientFallback implements AccountsFeignClient {
         return ResponseEntity.ok().build();
     }
 
+    @Override
+    public String getdata() {
+        return "Returns Get Data Fallback";
+    }
+
     private AccountsDto copyAccount(AccountsDto original) {
         AccountsDto copy = new AccountsDto();
         copy.setAccountNumber(original.getAccountNumber());

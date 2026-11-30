@@ -16,6 +16,7 @@ public interface ICardsService {
     void deactivateCard(UpdateCardStatusRequestDto updateCardStatusRequestDto);
     void reactivateCard(UpdateCardStatusRequestDto updateCardStatusRequestDto);
     void deleteCard(String accountNumber);
+    String getData();
 
     @Transactional
     void createCard(Long accountNumber);

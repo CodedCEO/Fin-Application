@@ -14,6 +14,7 @@ import java.math.BigDecimal;
         url = "${account.service.url:http://localhost:8080}",
         fallback = AccountsFeignClientFallback.class
 )
+
 public interface AccountsFeignClient {
 
     @GetMapping("/api/accounts/fetch")
@@ -26,4 +27,7 @@ public interface AccountsFeignClient {
     ResponseEntity<Void> transfer(@RequestParam("sourceAccount") Long sourceAccount,
                                   @RequestParam("destinationAccount") Long destinationAccount,
                                   @RequestParam("amount") BigDecimal amount);
+
+    @GetMapping("/api/getdata")
+    String getdata();
 }

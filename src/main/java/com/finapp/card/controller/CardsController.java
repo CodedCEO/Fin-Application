@@ -191,4 +191,9 @@ public class CardsController {
                 .status(HttpStatus.OK)
                 .body(responseBody);
     }
+
+    @GetMapping("/getdata")
+    public ResponseEntity<String> getData(){
+        return ResponseEntity.ok(iCardsService.getData());
+    }
 }
