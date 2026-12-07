@@ -14,6 +14,9 @@ import com.finapp.card.service.ICardsService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,6 +28,7 @@ import org.springframework.web.bind.annotation.*;
 )
 @RestController
 @RequestMapping("/api/cards")
+@Slf4j
 public class CardsController {
 
     @Autowired
@@ -32,6 +36,9 @@ public class CardsController {
 
     @Autowired
     private CardsContactInfoDto cardsContactInfoDto;
+
+    //private static final Logger log = LoggerFactory.getLogger(CardsController.class);
+
 
     @Operation(
             summary = "Create Card REST API",
@@ -194,6 +201,7 @@ public class CardsController {
 
     @GetMapping("/getdata")
     public ResponseEntity<String> getData(){
+        log.info("Calling getdata API in Account Service");
         return ResponseEntity.ok(iCardsService.getData());
     }
 }

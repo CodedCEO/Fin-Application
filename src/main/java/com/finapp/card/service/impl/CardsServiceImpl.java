@@ -13,6 +13,7 @@ import com.finapp.card.exception.FinAppValidationException;
 import com.finapp.card.repository.CardsRepository;
 import com.finapp.card.service.ICardsService;
 import feign.FeignException;
+import io.micrometer.tracing.Tracer;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,6 +45,7 @@ public class CardsServiceImpl implements ICardsService {
     private static final BigDecimal CARD_FEE = new BigDecimal("1000.00");
     private static final String FEE_ACCOUNT_EMAIL = "cardfee@finapp.com";
     private static final String SYSTEM_OPERATOR = "CARDS_SERVICE";
+    private final Tracer tracer;
 
     @Override
     @Transactional
@@ -324,12 +326,20 @@ public class CardsServiceImpl implements ICardsService {
 
     public String getData(){
         String data = null;
+        String traceID = tracer.currentSpan().context().traceId();
         try {
-            data = accountsFeignClient.getdata();
-        } catch (FeignException.NotFound e) {
-            log.error("Error calling Feign: "+e.getMessage());
 
+            log.info("Trace ID: {}",traceID);
+            data = accountsFeignClient.getdata();
+        } catch (FeignException e) {
+            printError(traceID,e);
         }
         return data;
+    }
+
+    private void printError(String traceId, FeignException e){
+        log.error("Error Trace ID : "+traceId);
+        log.error("Error calling Feign : "+e.getMessage());
+        log.error("Customer ID: "+ 123);
     }
 }
